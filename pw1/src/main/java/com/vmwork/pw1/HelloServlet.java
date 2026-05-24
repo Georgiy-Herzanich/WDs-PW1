@@ -17,8 +17,18 @@ public class HelloServlet extends HttpServlet {
 
         // Hello
         PrintWriter out = response.getWriter();
-        out.println("<html><body>");
-        out.println("<h1>" + message + "</h1>");
+        out.println("<!DOCTYPE html>");
+        out.println("<html lang=\"uk\">");
+        out.println("<head>");
+        out.println("    <meta charset=\"UTF-8\">");
+        out.println("    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">");
+        out.println("    <title>Hello Servlet</title>");
+        out.println("</head>");
+        out.println("<body>");
+        out.println("    <nav aria-label=\"Навігація\">");
+        out.println("        <a href=\".\" aria-label=\"Повернутися на головну сторінку\">На головну</a>");
+        out.println("    </nav>");
+        out.println("    <h1>" + message + "</h1>");
         out.println("</body></html>");
     }
 
