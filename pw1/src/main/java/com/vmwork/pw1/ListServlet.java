@@ -31,12 +31,42 @@ public class ListServlet extends HttpServlet {
     products.add(new Product(10, "мандаринка", 7f));
 
     PrintWriter out = response.getWriter();
-    out.println("<html><body>");
-    out.println("<ul>");
+    out.println("<!DOCTYPE html>");
+    out.println("<html lang=\"uk\">");
+    out.println("<head>");
+    out.println("    <meta charset=\"UTF-8\">");
+    out.println("    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">");
+    out.println("    <title>Список товарів</title>");
+    out.println("    <style>");
+    out.println("        table { width: 50%; border-collapse: collapse; margin-top: 20px; }");
+    out.println("        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }");
+    out.println("        th { background-color: #f2f2f2; }");
+    out.println("        nav { margin-bottom: 20px; }");
+    out.println("    </style>");
+    out.println("</head>");
+    out.println("<body>");
+    out.println("    <nav aria-label=\"Навігація\">");
+    out.println("        <a href=\".\" aria-label=\"Повернутися на головну сторінку\">На головну</a>");
+    out.println("    </nav>");
+    out.println("    <h1>Список товарів</h1>");
+    out.println("    <table>");
+    out.println("        <thead>");
+    out.println("            <tr>");
+    out.println("                <th>ID</th>");
+    out.println("                <th>Назва</th>");
+    out.println("                <th>Ціна (грн)</th>");
+    out.println("            </tr>");
+    out.println("        </thead>");
+    out.println("        <tbody>");
     products.forEach(product -> {
-      out.println("<li>" + product.getTitle() + " Ціна: " + product.getCost() + " грн" + "</li>");
+      out.println("            <tr>");
+      out.println("                <td>" + product.getId() + "</td>");
+      out.println("                <td>" + product.getTitle() + "</td>");
+      out.println("                <td>" + product.getCost() + "</td>");
+      out.println("            </tr>");
     });
-    out.println("</ul>");
+    out.println("        </tbody>");
+    out.println("    </table>");
     out.println("</body></html>");
   }
 
