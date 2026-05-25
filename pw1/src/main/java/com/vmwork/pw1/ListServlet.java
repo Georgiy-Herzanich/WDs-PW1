@@ -31,13 +31,10 @@ public class ListServlet extends HttpServlet {
     products.add(new Product(10, "мандаринка", 7f));
 
     PrintWriter out = response.getWriter();
-    out.println("<html><body>");
-    out.println("<ul>");
-    products.forEach(product -> {
-      out.println("<li>" + product.getTitle() + " Ціна: " + product.getCost() + " грн" + "</li>");
-    });
-    out.println("</ul>");
-    out.println("</body></html>");
+    out.println("<html lang=\"uk\"><head><style>table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid #ddd; padding: 8px; } th { background: #002f34; color: white; }</style></head><body>");
+    out.println("<h1>Список товарів</h1><table><thead><tr><th>Назва</th><th>Ціна</th></tr></thead><tbody>");
+    products.forEach(p -> out.println("<tr><td>" + p.getTitle() + "</td><td>" + p.getCost() + " грн</td></tr>"));
+    out.println("</tbody></table><br/><a href=\"index.jsp\" aria-label=\"Повернутися на головну\">На головну</a></body></html>");
   }
 
   public void destroy() {
