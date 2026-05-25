@@ -1,14 +1,18 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
-<html>
+<html lang="uk">
 <head>
-  <title>JSP - Hello World</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Головна - OLX-Like</title>
+  <style>body { font-family: sans-serif; line-height: 1.6; padding: 20px; }</style>
 </head>
 <body>
-<h1><%= "Hello World!" %></h1>
-<br/>
-<a href="hello-servlet">Hello Servlet</a> <br/>
-<a href="list-Servlet">Перше завдання</a> <br/>
-<a href="simple-Http-Servlet">Третє завдання</a>
+<h1>Вітаємо!</h1>
+<nav style="display: flex; flex-direction: column; gap: 8px;">
+  <a href="hello-servlet" aria-label="Тестовий сервлет Hello">Hello Servlet</a>
+  <a href="list-Servlet" aria-label="Переглянути список товарів">Список товарів (Завдання 1)</a>
+  <a href="simple-Http-Servlet" aria-label="Інформація про запит">Інформація про запит (Завдання 3)</a>
+</nav>
 </body>
 </html>
