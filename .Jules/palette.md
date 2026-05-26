@@ -1,0 +1,3 @@
+## 2026-05-26 - Semantic HTML and Accessibility in Java Servlets
+**Learning:** In legacy-style Java Web applications (JSP/Servlets), small touches like adding the `lang` attribute and transforming lists into semantic tables significantly improve accessibility and readability without requiring heavy CSS frameworks. Redundant `aria-label` attributes on text-based links should be avoided to prevent verbosity for screen reader users.
+**Action:** Prioritize semantic HTML (tables, nav tags) and descriptive link text over custom styles or redundant ARIA attributes when working with simple Servlet-based UIs.
