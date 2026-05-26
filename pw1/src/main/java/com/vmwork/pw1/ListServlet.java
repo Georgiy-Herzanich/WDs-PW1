@@ -31,12 +31,27 @@ public class ListServlet extends HttpServlet {
     products.add(new Product(10, "мандаринка", 7f));
 
     PrintWriter out = response.getWriter();
-    out.println("<html><body>");
-    out.println("<ul>");
+    out.println("<!DOCTYPE html>");
+    out.println("<html lang=\"uk\">");
+    out.println("<head>");
+    out.println("<meta charset=\"UTF-8\">");
+    out.println("<title>Список товарів</title>");
+    out.println("</head>");
+    out.println("<body>");
+    out.println("<h1>Список товарів</h1>");
+    out.println("<table>");
+    out.println("<thead><tr><th>ID</th><th>Назва</th><th>Ціна (грн)</th></tr></thead>");
+    out.println("<tbody>");
     products.forEach(product -> {
-      out.println("<li>" + product.getTitle() + " Ціна: " + product.getCost() + " грн" + "</li>");
+      out.println("<tr>");
+      out.println("<td>" + product.getId() + "</td>");
+      out.println("<td>" + product.getTitle() + "</td>");
+      out.println("<td>" + product.getCost() + "</td>");
+      out.println("</tr>");
     });
-    out.println("</ul>");
+    out.println("</tbody>");
+    out.println("</table>");
+    out.println("<a href=\"index.jsp\">Назад на головну</a>");
     out.println("</body></html>");
   }
 
