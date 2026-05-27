@@ -18,18 +18,23 @@ public class SimpleHttpServlet extends HttpServlet {
     response.setContentType("text/html");
 
     PrintWriter out = response.getWriter();
-    out.println("<html><body>");
+    out.println("<!DOCTYPE html>");
+    out.println("<html lang=\"uk\">");
+    out.println("<head><meta charset=\"UTF-8\"><title>Інформація про запит</title></head>");
+    out.println("<body>");
+    out.println("<h1>Інформація про запит</h1>");
     out.println("<ul>");
-    out.println("Метод getContextPath(): " + request.getContextPath() + "<br/>");
-    out.println("Метод getServletPath(): " + request.getServletPath() + "<br/>");
-    out.println("Метод getPathInfo(): " + request.getPathInfo() + "<br/>");
-    out.println("Метод getQueryString(): " + request.getQueryString() + "<br/>");
-    out.println("Метод getParameter(param1): " + request.getParameter("param1") + "<br/>");
-    out.println("Метод getParameter(param2): " + request.getParameter("param2") + "<br/>");
-    out.println("Метод getHeader(User-Agent): " + request.getHeader("User-Agent") + "<br/>");
-    out.println("Метод getSession(true): " + request.getSession(true) + "<br/>");
-    out.println(++counter);
+    out.println("<li>Метод getContextPath(): " + request.getContextPath() + "</li>");
+    out.println("<li>Метод getServletPath(): " + request.getServletPath() + "</li>");
+    out.println("<li>Метод getPathInfo(): " + request.getPathInfo() + "</li>");
+    out.println("<li>Метод getQueryString(): " + request.getQueryString() + "</li>");
+    out.println("<li>Метод getParameter(param1): " + request.getParameter("param1") + "</li>");
+    out.println("<li>Метод getParameter(param2): " + request.getParameter("param2") + "</li>");
+    out.println("<li>Метод getHeader(User-Agent): " + request.getHeader("User-Agent") + "</li>");
+    out.println("<li>Метод getSession(true): " + request.getSession(true) + "</li>");
+    out.println("<li>Лічильник: " + (++counter) + "</li>");
     out.println("</ul>");
+    out.println("<p><a href=\"./\">Назад на головну</a></p>");
     out.println("</body></html>");
   }
 
