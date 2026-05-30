@@ -13,13 +13,20 @@ public class HelloServlet extends HttpServlet {
     }
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        response.setContentType("text/html");
+        response.setContentType("text/html;charset=UTF-8");
 
-        // Hello
         PrintWriter out = response.getWriter();
-        out.println("<html><body>");
-        out.println("<h1>" + message + "</h1>");
-        out.println("</body></html>");
+        out.println("<!DOCTYPE html>");
+        out.println("<html lang=\"uk\">");
+        out.println("<head>");
+        out.println("    <meta charset=\"UTF-8\">");
+        out.println("    <title>Привітання</title>");
+        out.println("</head>");
+        out.println("<body>");
+        out.println("    <h1>" + message + "</h1>");
+        out.println("    <p><a href=\".\">Повернутися на головну</a></p>");
+        out.println("</body>");
+        out.println("</html>");
     }
 
     public void destroy() {

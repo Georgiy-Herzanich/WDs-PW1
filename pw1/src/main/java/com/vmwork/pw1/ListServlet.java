@@ -16,7 +16,7 @@ public class ListServlet extends HttpServlet {
   }
 
   public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-    response.setContentType("text/html");
+    response.setContentType("text/html;charset=UTF-8");
 
     List<Product> products = new ArrayList<>();
     products.add(new Product(1, "яблуко", 7f));
@@ -31,13 +31,22 @@ public class ListServlet extends HttpServlet {
     products.add(new Product(10, "мандаринка", 7f));
 
     PrintWriter out = response.getWriter();
-    out.println("<html><body>");
-    out.println("<ul>");
+    out.println("<!DOCTYPE html>");
+    out.println("<html lang=\"uk\">");
+    out.println("<head>");
+    out.println("    <meta charset=\"UTF-8\">");
+    out.println("    <title>Список товарів</title>");
+    out.println("</head>");
+    out.println("<body>");
+    out.println("    <h1>Наші товари</h1>");
+    out.println("    <ul>");
     products.forEach(product -> {
-      out.println("<li>" + product.getTitle() + " Ціна: " + product.getCost() + " грн" + "</li>");
+      out.println("        <li>" + product.getTitle() + " Ціна: " + product.getCost() + " грн" + "</li>");
     });
-    out.println("</ul>");
-    out.println("</body></html>");
+    out.println("    </ul>");
+    out.println("    <p><a href=\".\">Повернутися на головну</a></p>");
+    out.println("</body>");
+    out.println("</html>");
   }
 
   public void destroy() {
