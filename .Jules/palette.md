@@ -1,0 +1,3 @@
+## 2026-06-02 - Semantic navigation and structured data
+**Learning:** In simple Java web applications using Servlets and JSPs, users can easily get "trapped" on sub-pages if there's no clear way to return to the home page. Additionally, presenting lists of data (like products) is more accessible and readable when using semantic `<table>` elements instead of plain `<ul>` lists.
+**Action:** Always ensure every Servlet-generated view provides a 'Back to Home' navigation link and uses appropriate semantic HTML for the content type (e.g., tables for products). Ensure UTF-8 and lang attributes are set for localization support.
