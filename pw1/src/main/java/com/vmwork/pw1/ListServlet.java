@@ -16,7 +16,7 @@ public class ListServlet extends HttpServlet {
   }
 
   public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-    response.setContentType("text/html");
+    response.setContentType("text/html;charset=UTF-8");
 
     List<Product> products = new ArrayList<>();
     products.add(new Product(1, "яблуко", 7f));
@@ -31,13 +31,39 @@ public class ListServlet extends HttpServlet {
     products.add(new Product(10, "мандаринка", 7f));
 
     PrintWriter out = response.getWriter();
-    out.println("<html><body>");
-    out.println("<ul>");
+    out.println("<!DOCTYPE html>");
+    out.println("<html lang=\"uk\">");
+    out.println("<head>");
+    out.println("    <meta charset=\"UTF-8\">");
+    out.println("    <title>Список товарів</title>");
+    out.println("</head>");
+    out.println("<body>");
+    out.println("    <header><h1>Список товарів</h1></header>");
+    out.println("    <main>");
+    out.println("        <table border=\"1\" style=\"border-collapse: collapse; width: 100%; max-width: 600px;\">");
+    out.println("            <thead>");
+    out.println("                <tr>");
+    out.println("                    <th scope=\"col\">ID</th>");
+    out.println("                    <th scope=\"col\">Назва</th>");
+    out.println("                    <th scope=\"col\">Ціна (грн)</th>");
+    out.println("                </tr>");
+    out.println("            </thead>");
+    out.println("            <tbody>");
     products.forEach(product -> {
-      out.println("<li>" + product.getTitle() + " Ціна: " + product.getCost() + " грн" + "</li>");
+      out.println("                <tr>");
+      out.println("                    <td>" + product.getId() + "</td>");
+      out.println("                    <td>" + product.getTitle() + "</td>");
+      out.println("                    <td>" + product.getCost() + "</td>");
+      out.println("                </tr>");
     });
-    out.println("</ul>");
-    out.println("</body></html>");
+    out.println("            </tbody>");
+    out.println("        </table>");
+    out.println("    </main>");
+    out.println("    <nav style=\"margin-top: 20px;\">");
+    out.println("        <a href=\"./\">Повернутися на головну</a>");
+    out.println("    </nav>");
+    out.println("</body>");
+    out.println("</html>");
   }
 
   public void destroy() {
