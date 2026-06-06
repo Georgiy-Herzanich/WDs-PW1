@@ -1,0 +1,3 @@
+## 2026-06-06 - Enhancing Product List Accessibility and Navigation
+**Learning:** For structured data like product catalogs, semantic `<table>` elements provide significantly better screen reader support and visual clarity than simple `<ul>` lists. Additionally, providing explicit "Back to Home" navigation in Servlet-generated views prevents user dead-ends and improves overall site flow.
+**Action:** Always wrap Servlet HTML output in a complete document structure with appropriate `lang` attributes, and prefer tables for multi-column data display. Ensure every sub-page has a clear path back to the application root.
