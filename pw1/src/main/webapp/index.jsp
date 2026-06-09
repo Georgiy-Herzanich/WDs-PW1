@@ -1,14 +1,17 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
-<html>
+<html lang="uk">
 <head>
-  <title>JSP - Hello World</title>
+  <title>Головна - Практична робота 1</title>
+  <meta charset="UTF-8">
 </head>
 <body>
-<h1><%= "Hello World!" %></h1>
+<h1><%= "Вітаємо у нашому маркетплейсі!" %></h1>
 <br/>
-<a href="hello-servlet">Hello Servlet</a> <br/>
-<a href="list-Servlet">Перше завдання</a> <br/>
-<a href="simple-Http-Servlet">Третє завдання</a>
+<nav>
+  <a href="hello-servlet">Привітання (Servlet)</a> <br/>
+  <a href="list-Servlet">Список товарів (Перше завдання)</a> <br/>
+  <a href="simple-Http-Servlet">Параметри запиту (Третє завдання)</a>
+</nav>
 </body>
 </html>
