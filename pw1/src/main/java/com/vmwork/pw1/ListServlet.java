@@ -16,27 +16,34 @@ public class ListServlet extends HttpServlet {
   }
 
   public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-    response.setContentType("text/html");
+    response.setContentType("text/html;charset=UTF-8");
 
     List<Product> products = new ArrayList<>();
-    products.add(new Product(1, "яблуко", 7f));
-    products.add(new Product(2, "груша ", 9f));
-    products.add(new Product(3, "ківі", 9f));
-    products.add(new Product(4, "апельсин", 10f));
-    products.add(new Product(5, "банан", 10f));
-    products.add(new Product(6, "маракуя", 30f));
-    products.add(new Product(7, "10г болі", 0f));
-    products.add(new Product(8, "3ч.л страданія", 0f));
-    products.add(new Product(9, "3т багів", 0f));
-    products.add(new Product(10, "мандаринка", 7f));
+    products.add(new Product(1, "яблуко", 7.0));
+    products.add(new Product(2, "груша", 9.0));
+    products.add(new Product(3, "ківі", 9.0));
+    products.add(new Product(4, "апельсин", 10.0));
+    products.add(new Product(5, "банан", 10.0));
+    products.add(new Product(6, "маракуя", 30.0));
+    products.add(new Product(7, "10г болі", 0.0));
+    products.add(new Product(8, "3ч.л страданія", 0.0));
+    products.add(new Product(9, "3т багів", 0.0));
+    products.add(new Product(10, "мандаринка", 7.0));
 
     PrintWriter out = response.getWriter();
-    out.println("<html><body>");
-    out.println("<ul>");
-    products.forEach(product -> {
-      out.println("<li>" + product.getTitle() + " Ціна: " + product.getCost() + " грн" + "</li>");
-    });
-    out.println("</ul>");
+    out.println("<!DOCTYPE html>");
+    out.println("<html lang=\"uk\">");
+    out.println("<head><meta charset=\"UTF-8\"><title>Список товарів</title></head>");
+    out.println("<body>");
+    out.println("<h1>Список товарів</h1>");
+    out.println("<table border=\"1\">");
+    out.println("<thead><tr><th>Назва</th><th>Ціна (грн)</th></tr></thead>");
+    out.println("<tbody>");
+    for (Product product : products) {
+      out.println("<tr><td>" + product.getTitle() + "</td><td>" + product.getCost() + "</td></tr>");
+    }
+    out.println("</tbody></table>");
+    out.println("<br/><a href=\"index.jsp\">Повернутися на головну</a>");
     out.println("</body></html>");
   }
 
