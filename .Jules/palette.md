@@ -1,0 +1,3 @@
+## 2026-06-18 - Standardized Accessible Servlet Views
+**Learning:** In a Java Servlet environment without a CSS framework, accessibility and usability can be significantly improved by consistently using semantic HTML (tables with captions/headers, nav elements), explicit UTF-8 encoding, and providing clear "Back to Home" navigation to prevent user dead-ends. Manual HTML escaping of dynamic request data is essential for both UX (rendering) and security (XSS).
+**Action:** Always wrap Servlet HTML output in a complete document structure, set UTF-8 encoding, use semantic tables for data, and include a standard navigation header.
