@@ -2,13 +2,24 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>JSP - Hello World</title>
+  <meta charset="UTF-8">
+  <title>Головна сторінка</title>
+  <style>
+    body { font-family: sans-serif; margin: 40px; line-height: 1.6; }
+    nav ul { list-style: none; padding: 0; }
+    nav li { margin-bottom: 10px; }
+    a { text-decoration: none; color: #0066cc; }
+    a:hover { text-decoration: underline; }
+  </style>
 </head>
 <body>
-<h1><%= "Hello World!" %></h1>
-<br/>
-<a href="hello-servlet">Hello Servlet</a> <br/>
-<a href="list-Servlet">Перше завдання</a> <br/>
-<a href="simple-Http-Servlet">Третє завдання</a>
+<h1>Вітаємо у маркетплейсі!</h1>
+<nav>
+  <ul>
+    <li><a href="list-Servlet">Переглянути список товарів</a></li>
+    <li><a href="simple-Http-Servlet">Переглянути інформацію про запит</a></li>
+    <li><a href="hello-servlet">Привітання (Hello Servlet)</a></li>
+  </ul>
+</nav>
 </body>
 </html>
