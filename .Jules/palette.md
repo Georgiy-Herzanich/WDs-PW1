@@ -1,0 +1,3 @@
+## 2026-06-26 - Accessible Data Presentation in Java Servlets
+**Learning:** Diagnostic and data-heavy Servlet pages benefit significantly from semantic `<table>` structures instead of simple lists. Adding `<caption>`, `<thead>`, and `<th scope="col">` improves screen reader navigation, while internal CSS (zebra-striping, focus states) enhances scannability for sighted users. Manual HTML escaping of dynamic request data is essential to prevent layout breakage and XSS.
+**Action:** Use a semantic table pattern with descriptive captions and row headers for any structured data output in Servlets. Always include UTF-8 charset and `lang` attributes.
