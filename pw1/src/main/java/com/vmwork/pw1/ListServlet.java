@@ -16,7 +16,7 @@ public class ListServlet extends HttpServlet {
   }
 
   public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-    response.setContentType("text/html");
+    response.setContentType("text/html;charset=UTF-8");
 
     List<Product> products = new ArrayList<>();
     products.add(new Product(1, "яблуко", 7f));
@@ -31,12 +31,18 @@ public class ListServlet extends HttpServlet {
     products.add(new Product(10, "мандаринка", 7f));
 
     PrintWriter out = response.getWriter();
-    out.println("<html><body>");
-    out.println("<ul>");
+    out.println("<!DOCTYPE html><html lang=\"uk\"><head><meta charset=\"UTF-8\">");
+    out.println("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">");
+    out.println("<style>table{border-collapse:collapse;width:100%;max-width:600px;margin:20px 0}caption{font-weight:bold;font-size:1.2em;margin-bottom:10px;text-align:left}th,td{border:1px solid #ddd;padding:12px;text-align:left}thead th{background-color:#f4f4f4}tbody tr:nth-child(even){background-color:#f9f9f9}tbody tr:hover{background-color:#f1f1f1}.nav-link{display:inline-block;margin-top:20px;text-decoration:none;color:#0066cc}.nav-link:hover{text-decoration:underline}</style>");
+    out.println("<title>Список товарів</title></head><body>");
+    out.println("<table><caption>Список доступних товарів</caption>");
+    out.println("<thead><tr><th scope=\"col\">ID</th><th scope=\"col\">Назва</th><th scope=\"col\">Ціна</th></tr></thead><tbody>");
     products.forEach(product -> {
-      out.println("<li>" + product.getTitle() + " Ціна: " + product.getCost() + " грн" + "</li>");
+      out.println(String.format("<tr><td>%d</td><td>%s</td><td>%.2f грн</td></tr>",
+          product.getId(), product.getTitle().trim(), product.getCost()));
     });
-    out.println("</ul>");
+    out.println("</tbody></table>");
+    out.println("<a href=\"/\" class=\"nav-link\">Повернутися на головну</a>");
     out.println("</body></html>");
   }
 
